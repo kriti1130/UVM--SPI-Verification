@@ -69,6 +69,24 @@ else
     $error("rx_data should be ZERO after reset");
 else
   $display("rx_data reset check PASSED");
+
+    @(negedge clk);
+    start = 1;
+    tx_data = 8'hA5;
+
+    @(negedge clk);
+    start=0;
+
+    if (cs_n !== 1'b0)
+      $error("CS_N should be LOW after start");
+else
+    $display("CS_N check PASSED");
+
+    if (busy !== 1'b1)
+      $error("busy should be HIGH after start");
+else
+  $display("busy check PASSED");
+    
   
   #100;
   $finish;
